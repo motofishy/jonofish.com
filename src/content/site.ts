@@ -10,9 +10,6 @@ export const site = {
   web3formsKey: "c54f70b7-01b0-43e2-9967-02753158988b",
 } as const;
 
-/** Social-card title for an inner page: "Blog" -> "Blog | Jon Fish". */
-export const socialTitle = (title: string) => `${title} | ${site.name}`;
-
 // Next.js replaces (does not merge) a parent's openGraph, so every page spreads this into its own.
 export const ogBase = {
   siteName: site.shortName,

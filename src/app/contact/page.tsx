@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
-import { site, ogBase, socialTitle } from "@/content/site";
+import { site, ogBase } from "@/content/site";
+
+const TITLE = "Contact a Las Vegas Digital Marketing Leader";
 
 const CONTACT_DESCRIPTION =
   "Contact Jon Fish, a Las Vegas digital marketing leader, about search, paid media, analytics or a project. Send a message or connect on LinkedIn.";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: TITLE,
   description: CONTACT_DESCRIPTION,
   alternates: { canonical: "/contact/" },
-  openGraph: { type: "website", ...ogBase, url: "/contact/", title: socialTitle("Contact"), description: CONTACT_DESCRIPTION },
+  openGraph: { type: "website", ...ogBase, url: "/contact/", title: TITLE, description: CONTACT_DESCRIPTION },
 };
 
 export default function ContactPage() {

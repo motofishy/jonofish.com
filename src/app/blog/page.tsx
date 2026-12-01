@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
-import { ogBase, socialTitle } from "@/content/site";
+import { ogBase } from "@/content/site";
+
+const TITLE = "Digital Marketing Blog: SEO, Paid Media and Analytics";
 import { getAllPosts, getAllTags } from "@/lib/posts";
 import { PostCard } from "@/components/PostCard";
 import { TagChips } from "@/components/TagChips";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: TITLE,
   description: "Jon Fish on digital marketing, search, paid media and analytics, plus the occasional post about tennis, motorcycles, hiking and climbing.",
   alternates: { canonical: "/blog/" },
   openGraph: {
     type: "website",
     ...ogBase,
     url: "/blog/",
-    title: socialTitle("Blog"),
+    title: TITLE,
     description: "Jon Fish on digital marketing, search, paid media and analytics, plus the occasional post about tennis, motorcycles, hiking and climbing.",
   },
 };

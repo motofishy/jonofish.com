@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ogBase, socialTitle } from "@/content/site";
+import { ogBase } from "@/content/site";
 import { getAllPosts, getAllTags, postsByTag } from "@/lib/posts";
 import { tagLabel } from "@/lib/tags";
 import { PostCard } from "@/components/PostCard";
@@ -13,13 +13,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/blog/tag/[tag]">): Promise<Metadata> {
   const { tag } = await params;
-  const title = `${tagLabel(tag)} posts`;
+  const title = `${tagLabel(tag)} Articles and Insights`;
   const description = `Posts by Jon Fish tagged ${tagLabel(tag)}.`;
   return {
     title,
     description,
     alternates: { canonical: `/blog/tag/${tag}/` },
-    openGraph: { type: "website", ...ogBase, title: socialTitle(title), description, url: `/blog/tag/${tag}/` },
+    openGraph: { type: "website", ...ogBase, title, description, url: `/blog/tag/${tag}/` },
   };
 }
 
