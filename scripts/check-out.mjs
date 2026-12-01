@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const OUT = "out";
-const required = ["index.html", "404.html", "blog/index.html", "contact/index.html", "contact/thanks/index.html", "sitemap.xml", "robots.txt", "og.png"];
+const required = ["index.html", "404.html", "experience/index.html", "blog/index.html", "contact/index.html", "contact/thanks/index.html", "sitemap.xml", "robots.txt", "og.png"];
 const generic = [
   { name: "a Gmail address", re: /[A-Z0-9._%+-]+@gmail\.com/i },
   { name: "a US phone number", re: /\(\d{3}\)\s?\d{3}[-.\s]\d{4}|\b\d{3}[-.]\d{3}[-.]\d{4}\b/ },

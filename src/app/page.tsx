@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
-import { Experience } from "@/components/Experience";
+import { Industries } from "@/components/Industries";
+import { Journey } from "@/components/Journey";
 import { WhatIDo } from "@/components/WhatIDo";
 import { LatestWriting } from "@/components/LatestWriting";
 import { OutsideWork } from "@/components/OutsideWork";
@@ -49,7 +50,8 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }} />
       <Hero />
-      <Experience />
+      <Industries />
+      <Journey />
       <WhatIDo />
       <LatestWriting posts={posts} />
       <OutsideWork tagsWithPosts={new Set(getAllTags(posts))} />

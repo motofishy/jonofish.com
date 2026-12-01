@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { experience, FEATURED_EMPLOYERS } from "./experience";
+import { experience, chapters } from "./experience";
 import { formatMonth } from "@/lib/dates";
 
 const allRoles = experience.flatMap((e) => e.roles);
@@ -25,16 +25,23 @@ describe("experience data", () => {
     expect(current.map((e) => e.company)).toEqual(["National Technical Institute"]);
   });
 
-  it("features four employers before the toggle", () => {
-    expect(FEATURED_EMPLOYERS).toBe(4);
-    expect(experience.length).toBeGreaterThan(FEATURED_EMPLOYERS);
+  it("gives every employer a story and a known chapter, and every chapter an employer", () => {
+    const ids = new Set(chapters.map((c) => c.id));
+    for (const e of experience) {
+      expect(e.story.trim().length).toBeGreaterThan(20);
+      expect(ids.has(e.chapter)).toBe(true);
+    }
+    for (const c of chapters) expect(experience.some((e) => e.chapter === c.id)).toBe(true);
   });
 
-  it("states no percentage figures in Search Atlas (LinkGraph) bullets", () => {
+  it("keeps chapters in the same order as the employers", () => {
+    const order = experience.map((e) => e.chapter).filter((c, i, a) => a.indexOf(c) === i);
+    expect(order).toEqual(chapters.map((c) => c.id));
+  });
+
+  it("states no percentage figures in the Search Atlas (LinkGraph) story", () => {
     const sa = experience.filter((e) => e.company.includes("Search Atlas"));
     expect(sa.length).toBeGreaterThan(0);
-    const bullets = sa.flatMap((e) => [...(e.bullets ?? []), ...e.roles.flatMap((r) => r.bullets ?? [])]);
-    expect(bullets.length).toBeGreaterThan(0);
-    for (const b of bullets) expect(b).not.toContain("%");
+    for (const e of sa) expect(e.story).not.toContain("%");
   });
 });

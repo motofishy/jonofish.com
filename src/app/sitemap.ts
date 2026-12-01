@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
   return [
     { url: `${site.url}/`, lastModified: posts[0].date },
+    { url: `${site.url}/experience/` },
     { url: `${site.url}/blog/`, lastModified: posts[0].date },
     { url: `${site.url}/contact/` },
     ...posts.map((p) => ({ url: `${site.url}/blog/${p.slug}/`, lastModified: p.date })),
