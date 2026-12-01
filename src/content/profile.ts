@@ -2,7 +2,7 @@ export type Hobby = { tag: string; label: string; blurb?: string; image: string 
 
 export const profile = {
   initials: "JF",
-  photo: null as string | null, // set to "/images/jon.jpg" once Jon supplies a headshot
+  photo: "/images/jon.jpg" as string | null,
   eyebrow: "Digital marketing · 20+ years · Las Vegas",
   headline: "Director of Marketing at National Technical Institute",
   pitch:
