@@ -10,12 +10,12 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | Digital Marketing Leader`, template: `%s | ${site.name}` },
+  title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
   openGraph: {
     type: "website",
     ...ogBase,
-    title: `${site.name} | Digital Marketing Leader`,
+    title: site.title,
     description: site.description,
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
@@ -25,6 +25,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
+        {/* React hoists this into <head>; set here because pages that define alternates.canonical would drop a metadata-level alternates.types. */}
+        <link rel="alternate" type="application/rss+xml" title={`${site.name}: blog`} href="/feed.xml" />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

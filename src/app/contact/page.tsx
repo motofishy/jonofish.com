@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
-import { site, ogBase } from "@/content/site";
+import { site, ogBase, socialTitle } from "@/content/site";
+
+const CONTACT_DESCRIPTION =
+  "Contact Jon Fish, a Las Vegas digital marketing leader, about search, paid media, analytics or a project. Send a message or connect on LinkedIn.";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Jon Fish.",
+  description: CONTACT_DESCRIPTION,
   alternates: { canonical: "/contact/" },
-  openGraph: { type: "website", ...ogBase, url: "/contact/", title: "Contact", description: "Get in touch with Jon Fish." },
+  openGraph: { type: "website", ...ogBase, url: "/contact/", title: socialTitle("Contact"), description: CONTACT_DESCRIPTION },
 };
 
 export default function ContactPage() {
@@ -15,7 +18,7 @@ export default function ContactPage() {
       <h1 className="text-3xl font-bold">Get in touch</h1>
       <p className="mt-3 text-muted">
         Questions, projects or just want to talk marketing? Send a note and I&apos;ll get back to you. You can also find me on{" "}
-        <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">LinkedIn</a>.
+        <a href={site.linkedin} target="_blank" rel="me noopener noreferrer" className="text-accent underline underline-offset-4">LinkedIn</a>.
       </p>
       <div className="mt-8"><ContactForm /></div>
     </div>

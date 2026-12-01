@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ogBase } from "@/content/site";
+import { ogBase, socialTitle } from "@/content/site";
 import { getAllPosts, getAllTags } from "@/lib/posts";
 import { PostCard } from "@/components/PostCard";
 import { TagChips } from "@/components/TagChips";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     type: "website",
     ...ogBase,
     url: "/blog/",
-    title: "Blog",
+    title: socialTitle("Blog"),
     description: "Jon Fish on digital marketing, search, paid media and analytics, plus the occasional post about tennis, motorcycles, hiking and climbing.",
   },
 };

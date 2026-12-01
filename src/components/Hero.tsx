@@ -14,6 +14,9 @@ export function Hero() {
           <div className="mt-7 flex flex-wrap items-center gap-5 text-sm">
             <a href="/contact/" className="rounded bg-accent px-4 py-2.5 font-semibold text-bg hover:brightness-110">Get in touch</a>
             <Link href="/blog/" className="text-muted hover:text-ink">Read the blog →</Link>
+            <a href={site.linkedin} target="_blank" rel="me noopener noreferrer" className="text-muted hover:text-ink">
+              LinkedIn ↗
+            </a>
           </div>
         </div>
         <div className="flex h-32 w-32 flex-none items-center justify-center overflow-hidden rounded-full border-[3px] border-accent bg-line text-3xl font-bold sm:h-40 sm:w-40">

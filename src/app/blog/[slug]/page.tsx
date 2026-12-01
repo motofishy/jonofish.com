@@ -4,7 +4,7 @@ import { getAllPosts, getPost } from "@/lib/posts";
 import { renderMarkdown } from "@/lib/markdown";
 import { tagLabel } from "@/lib/tags";
 import { formatPostDate } from "@/components/PostCard";
-import { site, ogBase } from "@/content/site";
+import { site, ogBase, socialTitle } from "@/content/site";
 
 export const dynamicParams = false;
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     title: post.title,
     description: post.summary,
     alternates: { canonical: `/blog/${post.slug}/` },
-    openGraph: { type: "article", ...ogBase, title: post.title, description: post.summary, publishedTime: post.date, url: `/blog/${post.slug}/` },
+    openGraph: { type: "article", ...ogBase, title: socialTitle(post.title), description: post.summary, publishedTime: post.date, url: `/blog/${post.slug}/` },
   };
 }
 
