@@ -1,0 +1,78 @@
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { parsePost, readingMinutes, sortPosts, getAllPosts, getPost, getAllTags, postsByTag, type Post } from "./posts";
+
+const fm = (extra: string, body = "Hello world.") =>
+  `---\ntitle: "T"\ndate: 2026-12-01\nsummary: "S"\ntags: [marketing]\n${extra}---\n${body}\n`;
+
+describe("parsePost", () => {
+  it("parses valid front matter", () => {
+    const p = parsePost(fm(""), "t");
+    expect(p).toMatchObject({ slug: "t", title: "T", date: "2026-12-01", summary: "S", tags: ["marketing"], draft: false });
+    expect(p.body.trim()).toBe("Hello world.");
+  });
+  it("lowercases tags", () => {
+    expect(parsePost(fm("").replace("[marketing]", "[Marketing, SEO]"), "t").tags).toEqual(["marketing", "seo"]);
+  });
+  it("reads draft: true", () => {
+    expect(parsePost(fm("draft: true\n"), "t").draft).toBe(true);
+  });
+  it("rejects a post with no tags", () => {
+    expect(() => parsePost(fm("").replace("tags: [marketing]\n", ""), "t")).toThrow(/tags/);
+  });
+  it("rejects a missing title", () => {
+    expect(() => parsePost(fm("").replace('title: "T"\n', ""), "t")).toThrow(/title/);
+  });
+  it("rejects a bad date", () => {
+    expect(() => parsePost(fm("").replace("2026-12-01", "Dec 1"), "t")).toThrow(/date/);
+  });
+});
+
+describe("readingMinutes", () => {
+  it("rounds up at 225 words per minute, minimum 1", () => {
+    expect(readingMinutes("word")).toBe(1);
+    expect(readingMinutes(Array(226).fill("w").join(" "))).toBe(2);
+  });
+});
+
+describe("sorting and tags", () => {
+  const mk = (slug: string, date: string, tags: string[]): Post =>
+    ({ slug, title: slug, date, summary: "", tags, draft: false, body: "", readingMinutes: 1 });
+  const posts = [mk("a", "2026-01-01", ["seo"]), mk("b", "2026-03-01", ["tennis", "seo"]), mk("c", "2026-03-01", ["moto"])];
+
+  it("sorts newest first, ties by slug", () => {
+    expect(sortPosts(posts).map((p) => p.slug)).toEqual(["b", "c", "a"]);
+  });
+  it("collects unique sorted tags", () => {
+    expect(getAllTags(posts)).toEqual(["moto", "seo", "tennis"]);
+  });
+  it("filters by tag", () => {
+    expect(postsByTag(posts, "seo").map((p) => p.slug)).toEqual(["b", "a"]);
+  });
+});
+
+describe("getAllPosts / getPost (filesystem)", () => {
+  let dir: string;
+  beforeAll(() => {
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), "posts-"));
+    fs.writeFileSync(path.join(dir, "one.md"), fm("").replace("2026-12-01", "2026-11-01"));
+    fs.writeFileSync(path.join(dir, "two.md"), fm(""));
+    fs.writeFileSync(path.join(dir, "hidden.md"), fm("draft: true\n"));
+    fs.writeFileSync(path.join(dir, "notes.txt"), "ignore me");
+  });
+  afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  it("returns published .md posts newest first", () => {
+    expect(getAllPosts(dir).map((p) => p.slug)).toEqual(["two", "one"]);
+  });
+  it("gets one post by slug", () => {
+    expect(getPost("one", dir).date).toBe("2026-11-01");
+  });
+  it("throws when no published posts exist", () => {
+    const empty = fs.mkdtempSync(path.join(os.tmpdir(), "empty-"));
+    expect(() => getAllPosts(empty)).toThrow(/at least one/);
+    fs.rmSync(empty, { recursive: true, force: true });
+  });
+});

@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# brainstorming mockups
+/.superpowers/
+
+# private strings for scripts/check-out.mjs
+.private-patterns
