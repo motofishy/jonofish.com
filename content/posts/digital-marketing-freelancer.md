@@ -1,12 +1,14 @@
 ---
 title: "Digital marketing freelancer with big-brand experience"
 date: 2026-12-13
-summary: "Meet Jon Fish, a Las Vegas digital marketing freelancer with 20+ years in paid media, Google Ads management, GA4 analytics and Next.js websites."
-tags: [marketing, ppc, analytics]
+summary: "Meet Jon Fish, a Las Vegas digital marketing freelancer with 20+ years in paid media, Google Ads management, web analytics and SEO."
+tags: [marketing, ppc, analytics, seo]
 keyword: digital marketing freelancer
 ---
 
 If you're looking for a digital marketing freelancer who has managed paid media for national brands and still likes getting into the details of a single Google Ads account, this post is my introduction. I'm Jon Fish, and I've spent more than 20 years in digital marketing in Greenville, Louisville and now Las Vegas. I've bought media for Verizon Wireless and BF Goodrich, run national digital campaigns for Papa John's, and led hotel booking campaigns for Station Casinos. This site and blog are where I'll share what that work has taught me, and where you can find out whether I'm the right fit for your project.
+
+Alongside my role as Director of Marketing at National Technical Institute, I take on freelance work that interests me. I offer audits of ad accounts and tracking, ongoing paid media management, marketing consulting and SEO. The rest of this post covers the experience behind each of those services and the brands I've done the work for.
 
 ## Paid media management, from national campaigns to lead generation
 
@@ -22,24 +24,26 @@ Search has been the center of my work since the days when Google Ads was still c
 
 What I look for in a Google Ads account is whether the spend lines up with the goal the business actually cares about. I start by checking whether conversion tracking measures real leads or sales, since everything else depends on it. Then I look at whether the account structure sends budget to the searches that produce those conversions, and whether anyone reviews search terms often enough to catch waste.
 
+A recent account takeover shows how that works in practice. I audited every ad account and all of the tracking behind them, then fixed each conversion tracking issue I found so the platforms were optimizing toward real leads. Next I set up AI-generated reporting that checks budget and conversion goals every day, including month-to-date progress toward each goal as a percentage. Finally, I analyzed how ad conversions turned into actual customers in the CRM, so spend could be judged on the customers it produced and not just on form fills.
+
 ## Web analytics with GA4, Tag Manager and dashboards
 
 Paid media is only as good as the measurement behind it, so analytics has been part of every role I've had. At Papa John's I implemented DoubleClick and improved Google Analytics tracking across the online ordering platforms. At LinkGraph I oversaw analytics implementation with Google Tag Manager and Google Analytics, and at BTV Marketing Group I implemented GA4 across the agency's client portfolio.
 
 Reporting is the other half of web analytics. At BTV I built Looker Studio dashboards for SEO and PPC so clients could see exactly what they were paying for, and those dashboards helped keep clients. At Somerpointe I built and maintained performance dashboards in Datorama and Google Analytics. If you hire me for analytics work, expect a setup you can audit yourself and a dashboard that answers your questions without a call to explain it.
 
-## Next.js website building
+## SEO and AI search visibility
 
-This website is the most recent example of my web work. I built jonofish.com in Next.js as a static site, deployed through GitHub Actions to GitHub Pages, with a sitemap, an RSS feed and structured data generated automatically for every post.
+SEO has run alongside paid search for most of my career. At Station Casinos I led SEO together with SEM and paid media for hotel bookings, and at Somerpointe Resorts I managed our SEO agency relationships and ran performance-based site tests to improve organic acquisition. At LinkGraph I directed B2B SEO strategy, provided technical SEO consultation and built link-building programs for client accounts.
 
-A fast, static Next.js site is a good fit for a business that wants strong technical SEO, low hosting costs and a site that's easy to measure. Because I've led UX tests and website redesigns aimed at conversion rates, I build pages with the conversion and tracking plan in mind from the start rather than bolting them on after launch.
+More recently, at Search Atlas, I developed AEO and LLM visibility strategies for clients across multiple industries. AEO (answer engine optimization) focuses on how a brand shows up in AI answers as well as in traditional search results. This site, which I built in Next.js, follows the same priorities, with fast static pages and structured data on every post.
 
 ## Hiring a digital marketing freelancer who's worked both sides
 
-I've worked on both sides of the table, and that's the main reason I think I'm useful as a freelancer. On the agency side, I was Director of Search at Search Atlas (LinkGraph), where I won the largest new national account in the company's history and managed it from pilot to full national rollout. I also developed AEO and LLM visibility strategies, which focus on how brands show up in AI answers as well as in search results.
+I've worked on both sides of the table, and that's the main reason I think I'm useful as a freelancer. On the agency side, I was Director of Search at Search Atlas (LinkGraph), where I won the largest new national account in the company's history and managed it from pilot to full national rollout.
 
 On the client side, I'm now Director of Marketing at National Technical Institute, where I'm the company's first full-time, in-house marketing hire and part of the executive team. Sitting in that seat, I know what a marketing leader needs from an outside partner: clear reporting, honest recommendations and someone who doesn't need hand-holding. You can see the full history on my [experience page](/experience/).
 
 Most posts here will cover the work itself: paid media, Google Ads management, SEO and AEO, web analytics, and how AI is changing the way people find businesses. I'll write from what I've actually done, including the tests that didn't work. Some posts will cover life outside work, which mostly means tennis, motorcycles, hiking and climbing around Las Vegas. If you missed it, my [first post](/blog/welcome/) explains why I started the site.
 
-If you need help with paid media, Google Ads, analytics or a Next.js website, send me a note through the [contact page](/contact/). The same goes if you just want a second opinion on what you're running now. Tell me what you're working on and what isn't going the way you want, and I'll tell you honestly whether I can help.
+If you need help with paid media, Google Ads, analytics or SEO, send me a note through the [contact page](/contact/). The same goes if you just want a second opinion on what you're running now. Tell me what you're working on and what isn't going the way you want, and I'll tell you honestly whether I can help.
