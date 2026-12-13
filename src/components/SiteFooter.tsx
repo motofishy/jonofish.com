@@ -10,6 +10,8 @@ export function SiteFooter() {
         </p>
         <p>
           <a href={site.linkedin} target="_blank" rel="me noopener noreferrer" className="underline underline-offset-4 hover:text-ink">LinkedIn</a>
+          {" · "}<a href="/privacy/" className="underline underline-offset-4 hover:text-ink">Privacy</a>
+          {" · "}<a href="/terms/" className="underline underline-offset-4 hover:text-ink">Terms</a>
           {" · "}© {new Date().getFullYear()} {site.name}
         </p>
       </div>

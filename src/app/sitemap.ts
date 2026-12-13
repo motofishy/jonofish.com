@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/experience/` },
     { url: `${site.url}/blog/`, lastModified: posts[0].date },
     { url: `${site.url}/contact/` },
+    { url: `${site.url}/privacy/` },
+    { url: `${site.url}/terms/` },
     ...posts.map((p) => ({ url: `${site.url}/blog/${p.slug}/`, lastModified: p.date })),
     ...getAllTags(posts).map((t) => ({ url: `${site.url}/blog/tag/${t}/` })),
   ];
