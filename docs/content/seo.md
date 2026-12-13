@@ -1,0 +1,76 @@
+# SEO checklist for jonofish.com posts
+
+How the site uses a post (from `src/app/blog/[slug]/page.tsx` and `src/app/layout.tsx`):
+
+- `title` becomes the page's `<title>`, the `<h1>`, the Open Graph title and the BlogPosting `headline`. There is **no** " | Jon Fish" suffix added, so the title alone is what shows in search results.
+- `summary` becomes the meta description, the Open Graph description and the post card text on `/blog/`.
+- The file name (minus `.md`) is the slug, and the URL is `/blog/<slug>/`. The canonical tag and sitemap are built automatically.
+- BlogPosting structured data (headline, description, datePublished, author) is added automatically.
+- The body's headings get IDs and anchor links automatically.
+
+## Before writing: the brief
+
+Every post starts with a brief (see `README.md`). The SEO parts:
+
+1. **Primary keyword or question.** One phrase a real person would type or ask, e.g. "how to set up GA4 conversions." Put it in the front matter as `keyword:` (the site ignores the field; the checker uses it).
+2. **Search intent.** Informational, how-to, comparison or opinion. The format must match: a how-to needs steps, a comparison needs a clear verdict.
+3. **What already ranks.** Look at the current top results and AI answers for the keyword. The post needs an angle they lack, usually Jon's firsthand experience.
+4. **Secondary terms.** Two to five related phrases to cover naturally (not to stuff).
+5. **Internal links.** Which existing posts and pages this should link to, and which existing posts should link back to it.
+
+Hobby posts still get a keyword, but it can be loose ("beginner rock climbing at Red Rock") and the brief can be shorter.
+
+## Automated checks (`npm run check:content`)
+
+| Check | Rule | Level |
+|---|---|---|
+| Title length | 30 to 60 characters | warn outside range, error over 70 |
+| Summary length | 120 to 160 characters | warn outside range, error under 70 or over 200 |
+| Slug | lowercase letters, numbers, hyphens; 60 characters or fewer; no dates; no more than about 6 words | error if invalid characters, warn otherwise |
+| Front matter | `title`, `date` (YYYY-MM-DD), `summary`, at least one tag | error |
+| Tags | from the known list in `src/lib/tags.ts` | warn on a new tag (fine if intended) |
+| Keyword | present in title, summary, first 100 words, at least one H2, and slug | warn for each miss |
+| Keyword density | under about 2.5% | warn |
+| Body H1 | none (the page already renders the title as H1) | error |
+| Heading order | no skipped levels (H2 then H4) | warn |
+| H2 count | at least 2 for posts over 600 words | warn |
+| Length | marketing posts 800+ words; hobby posts 400+ | warn |
+| Internal links | at least 1 (another post, `/blog/`, `/experience/` or `/contact/`) | warn |
+| Internal link format | trailing slash (`/contact/`, not `/contact`) | warn |
+| Images | every image has alt text | error |
+| Link text | no "click here," "here," "this link," "read more" | warn |
+| Long sentences | more than 35 words | warn |
+| Placeholders | no `[JON:`, `TODO`, `TK` or `lorem` left | error |
+
+## Manual checks
+
+These need judgment, so go through them by hand.
+
+**Search intent and answer-first structure**
+- [ ] The first paragraph tells the reader what the post answers and why Jon is worth listening to on it. No throat-clearing intro.
+- [ ] Where a section answers a question, the direct answer comes in its first one or two sentences, then the detail. This helps featured snippets and AI answers (AEO) as well as readers.
+- [ ] Question-style H2s are used where they match how people actually search ("How long does GA4 take to show data?"). Don't force every heading into a question.
+
+**Experience and trust (E-E-A-T)**
+- [ ] The post shows firsthand experience: something Jon did, saw, tested or decided.
+- [ ] Every statistic links to its original source, not a blog that quoted it.
+- [ ] Time-sensitive claims are dated.
+- [ ] Nothing in the post is invented (see `voice.md`, Accuracy and trust).
+
+**Title and summary**
+- [ ] The title promises exactly what the post delivers. No clickbait, no "ultimate guide" unless it really is one.
+- [ ] The keyword sits near the start of the title when that reads naturally.
+- [ ] The summary reads as a real sentence that would make someone click, not a keyword list.
+
+**Links**
+- [ ] 2 to 4 internal links where they help the reader.
+- [ ] External links go to primary or authoritative sources (Google documentation, original studies, official platform announcements).
+- [ ] Noted which older posts should be updated to link to this one.
+
+**Structure and readability**
+- [ ] Paragraphs follow `anti-ai.md` section 1.
+- [ ] Headings are descriptive enough that skimming them alone outlines the post.
+- [ ] Lists and tables are used for truly list-like or tabular content (steps, comparisons, settings).
+
+**Cannibalization**
+- [ ] No existing post targets the same keyword. If one does, update that post instead or pick a different angle and keyword.

@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "check": "node scripts/check-out.mjs"
+    "check": "node scripts/check-out.mjs",
+    "check:content": "node scripts/check-content.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
