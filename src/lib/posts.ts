@@ -11,7 +11,49 @@ export type Post = {
   draft: boolean;
   body: string;
   readingMinutes: number;
+  faqs: Faq[];
 };
+
+export type Faq = { question: string; answer: string };
+
+/** H2 that starts a post's FAQ section. Each "### Question?" under it is one FAQ entry (see docs/content/seo.md). */
+export const FAQ_HEADING = /^(frequently asked questions|faqs?|common questions)\b/i;
+
+const plainText = (md: string) =>
+  md
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** Questions and answers from the post's FAQ section, as plain text for FAQPage JSON-LD. */
+export function extractFaqs(body: string): Faq[] {
+  const faqs: Faq[] = [];
+  let inFaq = false;
+  let cur: { question: string; lines: string[] } | null = null;
+  const flush = () => {
+    if (cur && cur.lines.join(" ").trim()) faqs.push({ question: plainText(cur.question), answer: plainText(cur.lines.join("\n")) });
+    cur = null;
+  };
+  for (const line of body.split(/\r?\n/)) {
+    const h = line.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/);
+    if (h && h[1].length <= 2) {
+      flush();
+      inFaq = h[1].length === 2 && FAQ_HEADING.test(h[2]);
+      continue;
+    }
+    if (!inFaq) continue;
+    if (h && h[1].length === 3) {
+      flush();
+      cur = { question: h[2], lines: [] };
+      continue;
+    }
+    if (cur) cur.lines.push(line);
+  }
+  flush();
+  return faqs;
+}
 
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 
@@ -40,6 +82,7 @@ export function parsePost(raw: string, slug: string): Post {
     draft: data.draft === true,
     body: content,
     readingMinutes: readingMinutes(content),
+    faqs: extractFaqs(content),
   };
 }
 

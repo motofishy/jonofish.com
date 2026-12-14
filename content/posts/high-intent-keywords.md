@@ -39,3 +39,25 @@ If a traffic drop comes mostly from informational pages while leads and sales ho
 Set up conversion tracking that counts real leads or sales, then connect it to your CRM so you can see which of those leads became customers. Report on cost per customer and revenue by keyword group, not just clicks and sessions. Once that's in place, the decision about which keywords to chase gets much easier, because you can see which ones pay for themselves.
 
 If your reports show plenty of traffic but the business isn't feeling it, I can help find out why. Learn more about [my work as a digital marketing freelancer](/blog/digital-marketing-freelancer/), or reach me through the [contact page](/contact/).
+
+## Frequently asked questions
+
+### What are high-intent keywords?
+
+High-intent keywords are searches from people who are close to acting. Commercial searches like "best heat pump brands" come from people comparing options, and transactional searches like "heat pump installation near me" come from people ready to buy or book. Informational searches have their place, but commercial and transactional keywords are where revenue usually comes from.
+
+### Is more website traffic always a good thing?
+
+No. Traffic only matters if it brings people who can become customers. I've seen sessions double while leads and sales stayed flat, and I've seen a drop in informational traffic leave the business in better shape than the chart suggested. Report on conversions and revenue first, and treat sessions as a supporting number.
+
+### How do I know which keywords are worth targeting?
+
+Check intent, fit and value. Intent tells you whether the searcher is ready to act, and fit tells you whether the phrase matches a service, location and price point you actually offer. Value comes from conversion rate and revenue per conversion, not search volume. A phrase with 50 searches a month that converts well can be worth more than one with 5,000 that never converts.
+
+### Can Google Ads data help with SEO keyword choices?
+
+Yes, and it's the fastest way to learn. The search terms report in Google Ads shows the exact queries people typed before they clicked, and with good conversion tracking you can see which of those queries led to leads or sales. That data shows which topics deserve SEO investment, since an organic ranking takes far longer to earn than a paid click.
+
+### Can you help find out why my traffic isn't turning into sales?
+
+Yes. I start by checking that conversion tracking counts real leads or sales and that it connects to the CRM, then compare keywords and campaigns by cost per customer. Send me a note through the [contact page](/contact/) with what your reports show and what the business is seeing.

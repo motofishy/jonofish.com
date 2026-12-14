@@ -175,8 +175,37 @@ export function checkPost(file) {
       W(`Heading looks like Title Case; use sentence case: "${h.text}"`, h.line);
   }
   const h2s = headings.filter((h) => h.level === 2);
-  if (wordCount > 600 && h2s.length < 2) W(`Only ${h2s.length} H2 heading(s) in a ${wordCount}-word post; add section headings`);
-  if (h2s.length > Math.max(4, Math.ceil(wordCount / 250))) W(`${h2s.length} H2s for ${wordCount} words; that many headings chops the post up`);
+  const FAQ_H2 = /^(frequently asked questions|faqs?|common questions)\b/i;
+  const contentH2s = h2s.filter((h) => !FAQ_H2.test(h.text));
+  if (wordCount > 600 && contentH2s.length < 2) W(`Only ${contentH2s.length} H2 heading(s) in a ${wordCount}-word post; add section headings`);
+  if (contentH2s.length > Math.max(4, Math.ceil(wordCount / 250))) W(`${contentH2s.length} H2s for ${wordCount} words; that many headings chops the post up`);
+
+  // ---------- FAQ section (seo.md, "FAQ section") ----------
+  // Every post needs "## Frequently asked questions" with 3 to 6 "### Question?" entries; the site turns it into FAQPage schema.
+  const faqH2 = h2s.find((h) => FAQ_H2.test(h.text));
+  if (!faqH2) E('No FAQ section. Add "## Frequently asked questions" with 3 to 6 "### Question?" entries (it becomes FAQPage schema)');
+  else {
+    if (faqH2.text !== "Frequently asked questions") W(`FAQ heading is "${faqH2.text}"; use "Frequently asked questions" so posts stay consistent`, faqH2.line);
+    const start = bl.indexOf(faqH2);
+    const end = bl.findIndex((b, i) => i > start && b.type === "heading" && b.level <= 2);
+    const section = bl.slice(start + 1, end === -1 ? bl.length : end);
+    const qs = [];
+    for (const b of section) {
+      if (b.type === "heading" && b.level === 3) qs.push({ q: b.text, line: b.line, answer: [] });
+      else if (qs.length) qs[qs.length - 1].answer.push(b);
+      else E("Text between the FAQ heading and the first ### question; start the section with a question", b.line);
+    }
+    if (qs.length < 3) E(`FAQ has ${qs.length} question(s); use 3 to 6`, faqH2.line);
+    if (qs.length > 6) W(`FAQ has ${qs.length} questions; keep it to 6 or fewer`, faqH2.line);
+    for (const q of qs) {
+      if (!q.q.trim().endsWith("?")) E(`FAQ entry "${q.q}" should be phrased as a question ending in "?"`, q.line);
+      const aw = words(q.answer.map((b) => b.text).join(" ")).length;
+      if (aw === 0) E(`FAQ question "${q.q}" has no answer`, q.line);
+      else if (aw < 25) W(`FAQ answer to "${q.q}" is ${aw} words; give a complete answer (about 40 to 90 words)`, q.line);
+      else if (aw > 120) W(`FAQ answer to "${q.q}" is ${aw} words; AI answers quote short, direct answers (about 40 to 90 words)`, q.line);
+      if (q.answer.some((b) => b.type === "heading")) E(`FAQ answer to "${q.q}" contains a heading`, q.line);
+    }
+  }
 
   // ---------- Paragraph shape (anti-AI section 1) ----------
   const sentCounts = paras.map((p) => sentences(p.text).length);

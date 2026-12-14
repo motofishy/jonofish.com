@@ -41,6 +41,17 @@ Hobby posts still get a keyword, but it can be loose ("beginner rock climbing at
 | Link text | no "click here," "here," "this link," "read more" | warn |
 | Long sentences | more than 35 words | warn |
 | Placeholders | no `[JON:`, `TODO`, `TK` or `lorem` left | error |
+| FAQ section | `## Frequently asked questions` with 3 to 6 `### Question?` entries, each answered | error if missing, under 3, or a question has no answer; warn on answers under 25 or over 120 words |
+
+## FAQ section
+
+Every post ends with a `## Frequently asked questions` section. Each `### Question?` heading under it, with the paragraph(s) below it as the answer, becomes an entry in the post's FAQPage structured data automatically (`extractFaqs` in `src/lib/posts.ts`). Readers and AI search tools see the same text, so write it for both:
+
+- 3 to 6 questions a real buyer or reader would ask, phrased the way they'd type them. People Also Ask results and questions Jon hears from clients are the best sources.
+- Answer in the first sentence, then add the detail, in about 40 to 90 words and at least two sentences. An answer should make sense quoted on its own, without the rest of the post.
+- Answers repeat facts from the post; they never add claims, numbers or experience the post doesn't support.
+- The last question is usually how to get help, with a link to `/contact/`. The normal closing call to action stays at the end of the post body, just above the FAQ.
+- The FAQ heading doesn't count toward the H2 limit.
 
 ## Manual checks
 

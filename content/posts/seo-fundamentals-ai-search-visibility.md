@@ -43,3 +43,25 @@ Search Console shows impressions and clicks from Google, including results with 
 Know the limits of the data, too. Search Console includes clicks from AI Overviews in its regular web search totals rather than breaking them out. AI assistants also don't always pass referral information, so some AI-driven visits land in GA4 as direct traffic. I treat these numbers as a trend line rather than an exact count. A steady rise in AI referrals, branded searches and direct visits over several months is a better sign of progress than any single week's report.
 
 If you'd like a second set of eyes on how your site holds up for AI search visibility, I offer SEO audits as a [digital marketing freelancer](/blog/digital-marketing-freelancer/). Send me a note through the [contact page](/contact/) and tell me what you're seeing.
+
+## Frequently asked questions
+
+### What should I check first for AI search visibility?
+
+Check that crawlers can reach your pages. Review your robots.txt file to make sure you aren't blocking crawlers you want, including AI crawlers such as OpenAI's OAI-SearchBot. Then check your CDN or firewall bot settings, which can block legitimate crawlers without anyone noticing. If your content only appears after JavaScript runs, some crawlers will see an empty page, so confirm the text is in the HTML.
+
+### Does structured data help with AI search?
+
+It makes the basic facts about your business machine-readable, so search engines don't have to infer them. Organization or LocalBusiness markup on your home page, Person markup for authors and Article or BlogPosting markup on posts are the places to start. Structured data won't make up for thin content, but it helps search systems connect your pages to your brand and the people behind it.
+
+### How do I track traffic from ChatGPT and other AI assistants?
+
+In GA4, AI assistants usually appear as referral traffic, so build a report that groups sources like chatgpt.com, perplexity.ai and copilot.microsoft.com. Watch how that traffic converts, not only how much of it arrives. Some AI-driven visits don't pass referral information and land as direct traffic, so treat the numbers as a trend line rather than an exact count.
+
+### Do mentions on other websites affect AI answers?
+
+Yes. AI assistants draw on reviews, news coverage, directories, forums and other sites that talk about you, not only on your own website. A brand that's mentioned positively and consistently across trusted sources is easier to recommend than one that only describes itself. That makes digital PR, review generation and partnerships part of AI search work.
+
+### Can you audit my site for AI search visibility?
+
+Yes. I offer SEO audits as a freelancer, and they cover the fundamentals in this post: crawl access, page structure, structured data and how your brand is described across the web. Send me a note through the [contact page](/contact/) and tell me what you're seeing in Google and AI tools.

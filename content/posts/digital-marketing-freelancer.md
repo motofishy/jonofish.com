@@ -47,3 +47,25 @@ On the client side, I'm now Director of Marketing at National Technical Institut
 Most posts here will cover the work itself: paid media, Google Ads management, SEO and AEO, web analytics, and how AI is changing the way people find businesses. I'll write from what I've actually done, including the tests that didn't work. Some posts will cover life outside work, which mostly means tennis, motorcycles, hiking and climbing around Las Vegas.
 
 If you're looking for a digital marketing freelancer for an account audit, ongoing paid media management, marketing consulting or SEO, I'd like to hear from you. The easiest way to reach me is the form on my [contact page](/contact/). Tell me a little about your business, what you're running now and what isn't going the way you want. A request for a second opinion on your current Google Ads or analytics setup is welcome too, and I'll tell you honestly whether I'm the right fit.
+
+## Frequently asked questions
+
+### What services do you offer as a digital marketing freelancer?
+
+I offer four services: audits of ad accounts and tracking, ongoing paid media management, marketing consulting and SEO. Audits can be a one-time project, and ongoing management covers Google Ads, Meta Ads and other paid channels. You can see more detail on each one on my [services page](/services/).
+
+### Which brands have you worked with?
+
+I've managed search and display buys for Verizon Wireless, Firehouse Subs, BF Goodrich and Uniroyal Tires, run national digital campaigns for Papa John's and led hotel booking campaigns for Station Casinos. On the agency side at Search Atlas, I won the largest new national account in the company's history. The full history is on my [experience page](/experience/).
+
+### Do you work with businesses outside the big-brand world?
+
+Yes. Much of my work has been for growing companies, including e-commerce, resorts and education. At Ecommerce Innovations, paid media and direct response campaigns doubled sales within three months, and at Somerpointe Resorts, Meta Ads campaigns built the largest new client lead pipeline in the company's history.
+
+### Is freelancing your full-time job?
+
+No. I'm Director of Marketing at National Technical Institute, and I take on freelance work that interests me alongside that role. That keeps my client list small, and it means you work with me directly.
+
+### How do I hire you?
+
+Send me a note through the [contact page](/contact/). Tell me a little about your business, what you're running now and what isn't going the way you want, and I'll tell you honestly whether I'm the right fit.

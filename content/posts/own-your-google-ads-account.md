@@ -39,3 +39,25 @@ Start by asking your agency in writing for admin access to every account they ma
 Whatever happens, set up new accounts in your own name going forward, even if that means starting over. In my next post I'll share a checklist for confirming you own every marketing account and asset your business relies on.
 
 If you're unsure who owns your accounts or you're planning to change agencies, I can help you sort it out. Read more about [how I work as a digital marketing freelancer](/blog/digital-marketing-freelancer/), or send me a note through the [contact page](/contact/).
+
+## Frequently asked questions
+
+### Should my business own its Google Ads account?
+
+Yes. Your business should create the account with a company email address, stay an admin and pay Google directly, with the agency linked in through its manager account. That way the account's performance history and conversion data stay with you, and you can remove the agency at any time without losing anything.
+
+### Do agencies have to share Google Ads data with clients?
+
+Google's transparency requirements for third parties say agencies must give clients account-level data on costs, clicks and impressions, and must disclose their management fees separately from what Google charged. Letting clients sign in to their own accounts is one way to meet that. Google doesn't require agencies to hand over ownership, so put ownership terms in your contract.
+
+### What do I lose if the agency owns my ad account?
+
+You can lose years of performance history: which keywords converted, what each click cost, which ads won and which audiences responded. You also lose the conversion data that Google's automated bidding learns from, so a new account starts with none of that learning. The same risk applies to a domain, website or GA4 property held in the agency's name.
+
+### What should I do if my agency won't give me access?
+
+Ask in writing for admin access to every account they manage for you, refer to your contract and keep copies of every request and reply. Most agencies agree once the request is in writing. If the account is in the agency's name and they still refuse, Google Ads support can explain your options, and new accounts should be set up in your own name going forward.
+
+### Can you help me take back control of my marketing accounts?
+
+Yes. I can review who owns each account, help you request access and set up new accounts the right way before you change partners. Send me a note through the [contact page](/contact/) and tell me which accounts you're unsure about.

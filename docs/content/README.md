@@ -32,6 +32,14 @@ tags: [marketing, seo]
 keyword: primary keyword phrase
 draft: true
 ---
+
+Post body, ending with the call to action.
+
+## Frequently asked questions
+
+### A question a reader would ask?
+
+A direct answer first, then the detail, in about 40 to 90 words.
 ```
 
 ## What the build enforces
@@ -61,6 +69,7 @@ The rules are meant to evolve as posts get written and reviewed.
 
 Newest first. One line per change to the rules.
 
+- 2026-12-13: Every post needs a "Frequently asked questions" section (3 to 6 questions); the site turns it into FAQPage schema and the checker errors without it. Added FAQs to all six existing posts.
 - 2026-12-13: After each deploy, IndexNow tells Bing about posts that went live that day and pages the push changed (scripts/indexnow.mjs). Search Console has no API for indexing requests, so request indexing there by hand.
 - 2026-12-13: Checker's slug-keyword check now counts three-letter terms (SEO, AEO, GEO, PPC) and skips filler words.
 - 2026-12-13: Added scheduled publishing (future-dated posts, daily rebuild) and a checker rule that post-to-post links point at posts live by the same date.

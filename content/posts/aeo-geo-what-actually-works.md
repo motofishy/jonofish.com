@@ -35,3 +35,25 @@ Before signing with any AEO or GEO vendor, ask three things. Which prompts will 
 The last piece is deciding which questions are worth winning at all. Showing up in an AI answer for a question your buyers never ask won't help the business, no matter how good the visibility report looks. Traffic value is a topic of its own, and I'll get to it later in this series.
 
 If you're trying to sort out what AEO and GEO should mean for your business, I'm happy to talk it through. You can read more about [how I work as a digital marketing freelancer](/blog/digital-marketing-freelancer/), or send me a note through the [contact page](/contact/).
+
+## Frequently asked questions
+
+### What's the difference between AEO and GEO?
+
+AEO (answer engine optimization) is the older term. It grew out of featured snippets and voice assistants, and it now covers AI Overviews, ChatGPT, Perplexity, Gemini and Copilot. GEO (generative engine optimization) comes from a 2023 research paper that tested how changes to a page affected AI citations. In practice, agencies use the two terms almost interchangeably for the same goal: getting your brand mentioned or cited when an AI assistant writes an answer.
+
+### Do I need special optimizations to appear in Google's AI Overviews?
+
+Not according to Google. Its guidance on AI features says there are no extra requirements or special optimizations for AI Overviews or AI Mode, and it points site owners back to standard SEO. Those features run on the same core ranking and quality systems as regular search, so a page that ranks well and answers a question clearly is already in a good position.
+
+### Can I measure how often my brand appears in AI answers?
+
+Only roughly. There's no Search Console equivalent for ChatGPT or Perplexity, and AI visibility tools work by running sample prompts and recording which brands come up. Answers change with the wording, the user's history and sometimes from one run to the next, so treat those reports as trends. In GA4, AI assistants show up as referral traffic from sites like chatgpt.com and perplexity.ai, which you can group into one report.
+
+### What should I ask an AEO or GEO vendor before hiring them?
+
+Ask which prompts they'll track and who chose them, and how they'll separate their work from changes the AI platforms make on their own. Ask what they'll change on your site and what happens to the reporting if you stop working together. A vendor with clear answers to those questions is worth a conversation, and one who relies on a secret method probably isn't.
+
+### How can I get help with AEO and GEO for my business?
+
+I help businesses with SEO and AI search visibility as a freelancer, and I built AEO and LLM visibility strategies for clients at Search Atlas. Send me a note through the [contact page](/contact/) with what you're seeing in Google and AI tools today, and I'll tell you where I'd start.

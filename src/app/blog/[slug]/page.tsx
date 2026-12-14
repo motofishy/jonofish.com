@@ -43,9 +43,17 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
     isPartOf: { "@id": WEBSITE_ID },
     mainEntityOfPage: `${site.url}/blog/${post.slug}/`,
   };
+  const faqLd = post.faqs.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: post.faqs.map((q) => ({ "@type": "Question", name: q.question, acceptedAnswer: { "@type": "Answer", text: q.answer } })),
+      }
+    : null;
   return (
     <article className="mx-auto max-w-2xl px-4 py-14 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
       <p className="text-sm"><Link href="/blog/" className="text-muted hover:text-ink">← All posts</Link></p>
       <h1 className="mt-4 text-3xl font-bold sm:text-4xl">{post.title}</h1>
       <p className="mt-3 text-sm text-muted">

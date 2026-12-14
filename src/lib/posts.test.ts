@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { parsePost, readingMinutes, sortPosts, getAllPosts, getPost, getAllTags, postsByTag, todayInLasVegas, type Post } from "./posts";
+import { parsePost, readingMinutes, sortPosts, getAllPosts, getPost, getAllTags, postsByTag, todayInLasVegas, type Post, extractFaqs } from "./posts";
 
 const fm = (extra: string, body = "Hello world.") =>
   `---\ntitle: "T"\ndate: 2026-12-01\nsummary: "S"\ntags: [marketing]\n${extra}---\n${body}\n`;
@@ -87,5 +87,33 @@ describe("todayInLasVegas", () => {
     // 05:00 UTC on Jan 2 is still Jan 1 in Las Vegas.
     expect(todayInLasVegas(new Date("2027-01-02T05:00:00Z"))).toBe("2027-01-01");
     expect(todayInLasVegas(new Date("2027-01-02T09:00:00Z"))).toBe("2027-01-02");
+  });
+});
+
+describe("extractFaqs", () => {
+  it("reads ### questions under the FAQ H2 as plain text and stops at the next H2", () => {
+    const body = [
+      "Intro paragraph.",
+      "## Something else",
+      "### Not a question entry",
+      "Ignored.",
+      "## Frequently asked questions",
+      "### Who owns the account?",
+      "You do. See the [checklist](/blog/x/) for **details**.",
+      "",
+      "Second paragraph.",
+      "### Empty question?",
+      "### What next?",
+      "Call me.",
+      "## Wrapping up",
+      "Closing text.",
+    ].join("\n");
+    expect(extractFaqs(body)).toEqual([
+      { question: "Who owns the account?", answer: "You do. See the checklist for details. Second paragraph." },
+      { question: "What next?", answer: "Call me." },
+    ]);
+  });
+  it("returns nothing when there is no FAQ section", () => {
+    expect(extractFaqs("## Intro\n### A?\nB.")).toEqual([]);
   });
 });

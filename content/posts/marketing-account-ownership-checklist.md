@@ -44,3 +44,25 @@ Run through this checklist once a year and whenever someone with admin access le
 Add account access to your offboarding process as well. When an employee leaves, someone should remove their access to every marketing platform on the same day their email account is closed. When a vendor relationship ends, collect the files and exports you need before you remove their access, not after. Those two habits prevent most of the ownership problems I've seen businesses struggle with.
 
 If you'd like help auditing your marketing accounts or setting up ownership the right way before you hire a new partner, that's one of the services I offer as a [digital marketing freelancer](/blog/digital-marketing-freelancer/). Send me a note through the [contact page](/contact/).
+
+## Frequently asked questions
+
+### Which marketing accounts should my business own?
+
+At a minimum: Google Ads, Google Analytics, Google Tag Manager, Search Console, your domain, your website and hosting, Meta business assets, your CRM and email platform, call tracking and your creative files. Each one should be in your business's name or list your company email with the highest access level. Your agency or freelancer should have their own access, which you can remove.
+
+### What email address should own our marketing accounts?
+
+Use a company address on your own domain, such as marketing@ or admin@, not a personal Gmail account or one employee's mailbox. A shared address doesn't disappear when someone leaves. Make sure at least two people in the business have the highest level of access to every account, so one departure never locks you out.
+
+### How often should we check who has access to our accounts?
+
+Run through the checklist once a year, and again whenever someone with admin access leaves or you change partners. Remove users who no longer need access and confirm billing still goes to your business. Add account access to your offboarding process so it's removed on the same day an employee's email is closed.
+
+### What should a marketing contract say about account ownership?
+
+It should state that your business owns all accounts, data, creative and website code produced under the contract. It should require the partner to work inside accounts you own, and to hand over admin access and files within a set time if the relationship ends. If your current contract doesn't cover ownership, ask for an amendment before the next renewal.
+
+### Can you audit our marketing account ownership?
+
+Yes. Auditing marketing accounts and setting up ownership before you hire a new partner is one of the services I offer as a freelancer. Send me a note through the [contact page](/contact/) with the accounts you rely on, and we can work through the checklist together.
