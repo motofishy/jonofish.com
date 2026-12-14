@@ -39,7 +39,7 @@ describe("readingMinutes", () => {
 
 describe("sorting and tags", () => {
   const mk = (slug: string, date: string, tags: string[]): Post =>
-    ({ slug, title: slug, date, summary: "", tags, draft: false, body: "", readingMinutes: 1 });
+    ({ slug, title: slug, date, summary: "", tags, draft: false, body: "", readingMinutes: 1, faqs: [] });
   const posts = [mk("a", "2026-01-01", ["seo"]), mk("b", "2026-03-01", ["tennis", "seo"]), mk("c", "2026-03-01", ["moto"])];
 
   it("sorts newest first, ties by slug", () => {
