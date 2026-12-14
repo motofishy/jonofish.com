@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild so scheduled posts (future-dated) go live on their date. 13:10 UTC = 5:10 or 6:10 a.m. in Las Vegas.
+  schedule:
+    - cron: "10 13 * * *"
 
 permissions:
   contents: read

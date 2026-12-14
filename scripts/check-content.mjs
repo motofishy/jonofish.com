@@ -243,6 +243,17 @@ export function checkPost(file) {
     const p = href.replace(/^https?:\/\/(www\.)?jonofish\.com/, "").split(/[?#]/)[0];
     if (p && !p.endsWith("/") && !/\.[a-z0-9]+$/i.test(p)) W(`Internal link "${href}" should end with a trailing slash`);
     if (href.startsWith("http")) W(`Use a relative path for internal link "${href}"`);
+    // Links to other posts must point at a post that exists and is live by this post's date.
+    const m = p.match(/^\/blog\/([^/]+)\/?$/);
+    if (m && m[1] !== "tag") {
+      const target = path.join(path.dirname(file), `${m[1]}.md`);
+      if (!fs.existsSync(target)) E(`Link to /blog/${m[1]}/, but content/posts/${m[1]}.md doesn't exist`);
+      else {
+        const t = parseFrontMatter(fs.readFileSync(target, "utf8")).data ?? {};
+        if (t.draft === true) W(`Link to /blog/${m[1]}/, which is a draft`);
+        if (String(t.date ?? "") > String(data.date ?? "")) E(`Link to /blog/${m[1]}/, which is dated ${t.date}, after this post (${data.date}); it would be a broken link when this goes live`);
+      }
+    }
   }
   for (const [, text] of links) if (BAD_LINK_TEXT.includes(stripMd(text).trim().toLowerCase())) W(`Vague link text "${text}"; describe where the link goes`);
   for (const m of body.matchAll(/!\[([^\]]*)\]\(([^)]*)\)/g)) if (!m[1].trim()) E(`Image ${m[2]} has no alt text`);
@@ -256,7 +267,8 @@ export function checkPost(file) {
     if (!has(first100)) W(`Keyword "${keyword}" not in the first 100 words`);
     if (!h2s.some((h) => has(h.text))) W(`Keyword "${keyword}" not in any H2 (a close variant is fine)`);
     const kwSlug = keyword.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const slugHits = kwSlug.split("-").filter((w) => w.length > 3 && slug.includes(w));
+    const STOP = ["and", "the", "for", "how", "you", "your", "with", "are", "what", "why"];
+    const slugHits = kwSlug.split("-").filter((w) => w.length >= 3 && !STOP.includes(w) && slug.split("-").includes(w));
     if (slugHits.length === 0) W(`Slug doesn't include the main words of the keyword "${keyword}"`);
     const occurrences = (stripMd(prose).toLowerCase().match(new RegExp(esc(keyword), "g")) || []).length;
     const density = wordCount ? (occurrences * keyword.split(/\s+/).length) / wordCount : 0;
@@ -264,7 +276,7 @@ export function checkPost(file) {
   }
 
   return {
-    slug, errors, warns, draft: data.draft === true,
+    slug, errors, warns, draft: data.draft === true, date: String(data.date ?? ""),
     stats: { words: wordCount, readingMinutes: Math.max(1, Math.ceil(wordCount / 225)), paragraphs: paras.length, oneSentenceParas: singles.length, avgSentenceWords: Number(avg.toFixed(1)), h2: h2s.length, internalLinks: internal.length, externalLinks: links.length - internal.length },
   };
 }
@@ -278,7 +290,8 @@ if (files.length === 0) {
 let failed = false;
 for (const f of files) {
   const r = checkPost(f);
-  console.log(`\n=== ${r.slug}${r.draft ? " (draft)" : ""}`);
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
+  console.log(`\n=== ${r.slug}${r.draft ? " (draft)" : r.date > today ? ` (scheduled for ${r.date})` : ""}`);
   if (r.stats.words !== undefined) {
     const s = r.stats;
     console.log(`${s.words} words · ${s.readingMinutes} min · ${s.paragraphs} paragraphs (${s.oneSentenceParas} one-sentence) · avg sentence ${s.avgSentenceWords} words · ${s.h2} H2 · ${s.internalLinks} internal / ${s.externalLinks} external links`);

@@ -38,6 +38,16 @@ draft: true
 
 The deploy workflow runs `npm run check:content` before building. A published post (no `draft: true`) with any error fails the build, and the live site stays on its previous version. Drafts are checked and reported but never block a deploy. Warnings never block.
 
+## Scheduling posts
+
+A post dated in the future is scheduled. The site hides it until a build runs on or after its date, and the deploy workflow rebuilds every morning (about 5 a.m. Las Vegas time), so a scheduled post goes live on its date with no further action. To schedule a series:
+
+- Default cadence is one post every three days.
+- Remove `draft: true` only after Jon approves the post. A scheduled post is checked as published, so it must have no errors.
+- A post may link only to posts dated on or before its own date. The checker flags links to later posts, which would be broken on the day the earlier one goes live.
+- After the later posts are live, go back and add forward links from the earlier ones if useful.
+- GitHub pauses scheduled workflows in a repo with no commits for 60 days. If posts are scheduled that far out, push a small commit or run the workflow by hand.
+
 ## Changing the rules
 
 The rules are meant to evolve as posts get written and reviewed.
@@ -51,4 +61,6 @@ The rules are meant to evolve as posts get written and reviewed.
 
 Newest first. One line per change to the rules.
 
+- 2026-12-13: Checker's slug-keyword check now counts three-letter terms (SEO, AEO, GEO, PPC) and skips filler words.
+- 2026-12-13: Added scheduled publishing (future-dated posts, daily rebuild) and a checker rule that post-to-post links point at posts live by the same date.
 - 2026-12-13: Initial voice guide, anti-AI sweep, SEO checklist and checker.

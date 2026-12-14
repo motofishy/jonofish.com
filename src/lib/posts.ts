@@ -47,11 +47,20 @@ export function sortPosts(posts: Post[]): Post[] {
   return [...posts].sort((a, b) => (a.date === b.date ? a.slug.localeCompare(b.slug) : b.date.localeCompare(a.date)));
 }
 
-export function getAllPosts(dir: string = POSTS_DIR): Post[] {
+/** Today's date in Las Vegas as YYYY-MM-DD. */
+export function todayInLasVegas(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+
+/**
+ * Published posts, newest first. A post dated after `today` is scheduled: it stays hidden until a build
+ * runs on or after its date (the deploy workflow rebuilds every morning).
+ */
+export function getAllPosts(dir: string = POSTS_DIR, today: string = todayInLasVegas()): Post[] {
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".md")) : [];
   const posts = files
     .map((f) => parsePost(fs.readFileSync(path.join(dir, f), "utf8"), f.replace(/\.md$/, "")))
-    .filter((p) => !p.draft);
+    .filter((p) => !p.draft && p.date <= today);
   if (posts.length === 0) {
     throw new Error("The blog needs at least one published post in content/posts/ (static export cannot build empty routes).");
   }

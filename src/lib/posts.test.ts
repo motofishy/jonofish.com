@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { parsePost, readingMinutes, sortPosts, getAllPosts, getPost, getAllTags, postsByTag, type Post } from "./posts";
+import { parsePost, readingMinutes, sortPosts, getAllPosts, getPost, getAllTags, postsByTag, todayInLasVegas, type Post } from "./posts";
 
 const fm = (extra: string, body = "Hello world.") =>
   `---\ntitle: "T"\ndate: 2026-12-01\nsummary: "S"\ntags: [marketing]\n${extra}---\n${body}\n`;
@@ -61,11 +61,16 @@ describe("getAllPosts / getPost (filesystem)", () => {
     fs.writeFileSync(path.join(dir, "two.md"), fm(""));
     fs.writeFileSync(path.join(dir, "hidden.md"), fm("draft: true\n"));
     fs.writeFileSync(path.join(dir, "notes.txt"), "ignore me");
+    fs.writeFileSync(path.join(dir, "later.md"), fm("").replace("2026-12-01", "2099-01-01"));
   });
   afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
 
   it("returns published .md posts newest first", () => {
     expect(getAllPosts(dir).map((p) => p.slug)).toEqual(["two", "one"]);
+  });
+  it("hides scheduled posts until their date", () => {
+    expect(getAllPosts(dir, "2098-12-31").map((p) => p.slug)).not.toContain("later");
+    expect(getAllPosts(dir, "2099-01-01").map((p) => p.slug)[0]).toBe("later");
   });
   it("gets one post by slug", () => {
     expect(getPost("one", dir).date).toBe("2026-11-01");
@@ -74,5 +79,13 @@ describe("getAllPosts / getPost (filesystem)", () => {
     const empty = fs.mkdtempSync(path.join(os.tmpdir(), "empty-"));
     expect(() => getAllPosts(empty)).toThrow(/at least one/);
     fs.rmSync(empty, { recursive: true, force: true });
+  });
+});
+
+describe("todayInLasVegas", () => {
+  it("uses Las Vegas time, not UTC", () => {
+    // 05:00 UTC on Jan 2 is still Jan 1 in Las Vegas.
+    expect(todayInLasVegas(new Date("2027-01-02T05:00:00Z"))).toBe("2027-01-01");
+    expect(todayInLasVegas(new Date("2027-01-02T09:00:00Z"))).toBe("2027-01-02");
   });
 });
