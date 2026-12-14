@@ -82,7 +82,7 @@ export const profile = {
       tag: "hiking",
       label: "Hiking",
       image: "/images/hobbies/hiking.webp",
-      imageAlt: "Red sandstone ledges and the desert below in Red Rock Canyon, seen from partway up a route",
+      imageAlt: "A small black dog hopping down a red sandstone ledge beside a prickly pear cactus on a desert hike",
     },
     {
       tag: "climbing",
