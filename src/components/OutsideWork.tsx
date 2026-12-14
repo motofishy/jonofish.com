@@ -9,10 +9,10 @@ export function OutsideWork({ tagsWithPosts }: { tagsWithPosts: Set<string> }) {
           {profile.hobbies.map((h) => {
             const inner = (
               <>
-                <div className="topo flex aspect-[4/3] items-end overflow-hidden rounded-lg bg-raised p-3">
+                <div className={`topo flex aspect-[4/3] items-end overflow-hidden rounded-lg bg-raised ${h.image ? "" : "p-3"}`}>
                   {h.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={h.image} alt={h.label} className="h-full w-full object-cover" />
+                    <img src={h.image} alt={h.imageAlt ?? h.label} width={800} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                   ) : (
                     <span className="text-sm font-semibold text-muted">{h.label}</span>
                   )}

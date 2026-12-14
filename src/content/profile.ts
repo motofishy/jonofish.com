@@ -1,4 +1,4 @@
-export type Hobby = { tag: string; label: string; blurb?: string; image: string | null; href?: string };
+export type Hobby = { tag: string; label: string; blurb?: string; image: string | null; imageAlt?: string; href?: string };
 
 export const profile = {
   initials: "JF",
@@ -66,9 +66,30 @@ export const profile = {
   ],
   // Priority order is fixed by Jon: tennis, motorcycles, hiking, climbing.
   hobbies: [
-    { tag: "tennis", label: "Tennis", image: null },
-    { tag: "moto", label: "Motorcycles", image: null },
-    { tag: "hiking", label: "Hiking", image: null },
-    { tag: "climbing", label: "Climbing", blurb: "Past president, Southern Nevada Climbers Coalition", image: null },
+    {
+      tag: "tennis",
+      label: "Tennis",
+      image: "/images/hobbies/tennis.webp",
+      imageAlt: "Jon Fish with a tennis racket and his 2026 USTA League Intermountain Section Champion medal",
+    },
+    {
+      tag: "moto",
+      label: "Motorcycles",
+      image: "/images/hobbies/moto.webp",
+      imageAlt: "Jon's yellow and gray Suzuki adventure motorcycle parked at an overlook in Red Rock Canyon",
+    },
+    {
+      tag: "hiking",
+      label: "Hiking",
+      image: "/images/hobbies/hiking.webp",
+      imageAlt: "Red sandstone ledges and the desert below in Red Rock Canyon, seen from partway up a route",
+    },
+    {
+      tag: "climbing",
+      label: "Climbing",
+      blurb: "Past president, Southern Nevada Climbers Coalition",
+      image: "/images/hobbies/climbing.webp",
+      imageAlt: "Jon Fish sport climbing on red and white sandstone in Red Rock Canyon",
+    },
   ] as Hobby[],
 };
