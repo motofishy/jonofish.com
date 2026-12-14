@@ -7,7 +7,7 @@ import { LatestWriting } from "@/components/LatestWriting";
 import { OutsideWork } from "@/components/OutsideWork";
 import { getAllPosts, getAllTags } from "@/lib/posts";
 import { site, ogBase } from "@/content/site";
-import { profile } from "@/content/profile";
+import { personLd, websiteLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -20,28 +20,6 @@ export const metadata: Metadata = {
   },
 };
 
-const personLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  url: site.url,
-  image: `${site.url}${profile.photo ?? "/og.png"}`,
-  description: site.description,
-  jobTitle: "Director of Marketing",
-  worksFor: { "@type": "Organization", name: "National Technical Institute" },
-  address: { "@type": "PostalAddress", addressLocality: "Las Vegas", addressRegion: "NV", addressCountry: "US" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "University of Tennessee, Knoxville" },
-  knowsAbout: profile.competencies.map((c) => c.title),
-  sameAs: [site.linkedin],
-};
-
-const websiteLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: site.shortName,
-  url: site.url,
-  author: { "@type": "Person", name: site.name, url: site.url },
-};
 
 export default function Home() {
   const posts = getAllPosts();

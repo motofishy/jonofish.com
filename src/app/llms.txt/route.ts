@@ -19,6 +19,7 @@ Brands he has worked on include Verizon Wireless, BF Goodrich, Papa John's and S
 ## Pages
 
 - [Home](${site.url}/): who Jon is and what he does
+- [Services](${site.url}/services/): freelance audits, paid media management, consulting and SEO, with common questions
 - [Experience](${site.url}/experience/): career history and results
 - [Blog](${site.url}/blog/): all posts, newest first
 - [Contact](${site.url}/contact/): contact form for freelance and consulting inquiries

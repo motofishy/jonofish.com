@@ -4,7 +4,7 @@ export const profile = {
   initials: "JF",
   photo: "/images/jon.jpg" as string | null,
   eyebrow: "Digital marketing · 20+ years · Las Vegas",
-  headline: "Director of Marketing at National Technical Institute",
+  headline: "Director of Marketing at National Technical Institute, taking select freelance work in paid media, analytics and SEO",
   pitch:
     "Working to help grow businesses I believe in, with experience on both the agency side and the client side.",
   summary:

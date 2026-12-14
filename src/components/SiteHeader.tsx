@@ -10,6 +10,7 @@ export function SiteHeader() {
           <img src="/images/motofishy-logo.png" alt="MotoFishy" width={239} height={132} className="h-11 w-auto" />
         </Link>
         <div className="flex items-center gap-4 text-sm text-muted sm:gap-6">
+          <Link href="/services/" className="hover:text-ink">Services</Link>
           <Link href="/experience/" className="hover:text-ink">Experience</Link>
           <Link href="/blog/" className="hover:text-ink">Blog</Link>
           <Link href="/#outside-work" className="hidden hover:text-ink sm:inline">Outside work</Link>

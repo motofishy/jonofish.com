@@ -5,6 +5,7 @@ import { renderMarkdown } from "@/lib/markdown";
 import { tagLabel } from "@/lib/tags";
 import { formatPostDate } from "@/components/PostCard";
 import { site, ogBase } from "@/content/site";
+import { personRef, WEBSITE_ID } from "@/lib/schema";
 
 export const dynamicParams = false;
 
@@ -33,7 +34,13 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
     headline: post.title,
     description: post.summary,
     datePublished: post.date,
-    author: { "@type": "Person", name: site.name, url: site.url },
+    dateModified: post.date,
+    image: `${site.url}/og.png`,
+    keywords: post.tags.map(tagLabel).join(", "),
+    inLanguage: "en-US",
+    author: { ...personRef, sameAs: [site.linkedin, site.youtube, site.github] },
+    publisher: personRef,
+    isPartOf: { "@id": WEBSITE_ID },
     mainEntityOfPage: `${site.url}/blog/${post.slug}/`,
   };
   return (
