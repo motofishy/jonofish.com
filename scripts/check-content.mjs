@@ -207,6 +207,36 @@ export function checkPost(file) {
     }
   }
 
+  // ---------- Tables (seo.md, "Tables") ----------
+  const rawLines = body.split(/\r?\n/);
+  const cellsOf = (row) => row.trim().replace(/^\|/, "").replace(/\|$/, "").split(/(?<!\\)\|/).map((c) => c.trim());
+  for (const t of bl.filter((b) => b.type === "table")) {
+    const rows = [];
+    for (let i = t.line - bodyStartLine; i < rawLines.length && /^\s*\|/.test(rawLines[i]); i++) rows.push(rawLines[i]);
+    const [head, sep, ...bodyRows] = rows;
+    if (!sep || !/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(sep)) { E("Table needs a header row followed by a |---|---| separator row", t.line); continue; }
+    const headers = cellsOf(head);
+    const cols = headers.length;
+    if (cols < 2) W("One-column table; use a list instead", t.line);
+    if (cols > 4) W(`Table has ${cols} columns; keep it to 4 or fewer so it reads on a phone (split it, or move detail into prose)`, t.line);
+    if (bodyRows.length < 2) W("Table has fewer than 2 rows; say it in a sentence instead", t.line);
+    for (const h of headers) {
+      if (!h) E("Table has an empty header cell; label every column", t.line);
+      else if (words(h).length > 5) W(`Table header "${h}" is ${words(h).length} words; keep headers to 5 or fewer`, t.line);
+      if (/[*_`]/.test(h)) W(`Table header "${h}" has bold, italic or code formatting; the site styles headers already`, t.line);
+    }
+    bodyRows.forEach((r, k) => {
+      const ln = t.line + 2 + k;
+      const cells = cellsOf(r);
+      if (cells.length !== cols) E(`Table row has ${cells.length} cells but the header has ${cols}`, ln);
+      if (cells.some((c) => !c)) E("Empty table cell; fill it (use \"None\" or \"n/a\" if that's the answer)", ln);
+      for (const c of cells) if (words(c).length > 25) W(`Table cell is ${words(c).length} words; keep cells to about 25 words and move the rest into prose`, ln);
+      if (/<br\s*\/?>/i.test(r)) W("Line break inside a table cell; split the row or move the detail into prose", ln);
+    });
+    const prevBlock = bl[bl.indexOf(t) - 1];
+    if (!prevBlock || prevBlock.type !== "para") W("Table has no lead-in paragraph; add a sentence above it saying what the table shows", t.line);
+  }
+
   // ---------- Paragraph shape (anti-AI section 1) ----------
   const sentCounts = paras.map((p) => sentences(p.text).length);
   const singles = paras.filter((_, i) => sentCounts[i] <= 1);

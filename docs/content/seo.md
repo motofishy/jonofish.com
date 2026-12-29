@@ -41,6 +41,7 @@ Hobby posts still get a keyword, but it can be loose ("beginner rock climbing at
 | Link text | no "click here," "here," "this link," "read more" | warn |
 | Long sentences | more than 35 words | warn |
 | Placeholders | no `[JON:`, `TODO`, `TK` or `lorem` left | error |
+| Tables | header row plus `|---|` separator; same cell count in every row; no empty cells; 2 to 4 columns; 2+ rows; headers 5 words or fewer, no formatting; cells about 25 words or fewer, no `<br>`; a lead-in paragraph above | error on a missing separator, mismatched row or empty cell; warn otherwise |
 | FAQ section | `## Frequently asked questions` with 3 to 6 `### Question?` entries, each answered | error if missing, under 3, or a question has no answer; warn on answers under 25 or over 120 words |
 
 ## FAQ section
@@ -52,6 +53,19 @@ Every post ends with a `## Frequently asked questions` section. Each `### Questi
 - Answers repeat facts from the post; they never add claims, numbers or experience the post doesn't support.
 - The last question is usually how to get help, with a link to `/contact/`. The normal closing call to action stays at the end of the post body, just above the FAQ.
 - The FAQ heading doesn't count toward the H2 limit.
+
+## Tables
+
+Use a table only when every row answers the same questions, such as a checklist of accounts, a comparison of options or a list of settings. If the content is a sequence of steps or ideas that build on each other, write it as a list or prose instead. The site styles every table the same way (borders, padded cells, a highlighted header row, shaded alternate rows, a bold first column, and sideways scrolling on phones), so write plain Markdown and never add inline HTML or styling.
+
+- **Lead in first.** Put a sentence or short paragraph above the table that says what it shows and how to use it. Don't place a table directly under a heading.
+- **First column is the label.** It names the thing each row is about ("Google Ads", "Domain name"). The site bolds it, so keep it short: one to four words.
+- **2 to 4 columns.** More than four is cramped on a phone. Split a wide table in two, or move the extra detail into prose.
+- **Short, parallel headers.** Five words or fewer, sentence case, no bold or code. Every column has a header.
+- **Short cells.** About 25 words at most and one idea per cell, with the same phrasing pattern down each column (for example, every "How to check" cell starts with the action). No line breaks, bullet lists or multiple sentences crammed into a cell; if a cell needs that, the detail belongs in the text.
+- **No blanks.** Every row has a value in every column. Write "None" or "Not applicable" when that's the honest answer.
+- **At least two rows.** A one-row table should be a sentence.
+- **Follow up after.** A short paragraph after the table can tell the reader what to do with what they found.
 
 ## Manual checks
 
@@ -81,7 +95,7 @@ These need judgment, so go through them by hand.
 **Structure and readability**
 - [ ] Paragraphs follow `anti-ai.md` section 1.
 - [ ] Headings are descriptive enough that skimming them alone outlines the post.
-- [ ] Lists and tables are used for truly list-like or tabular content (steps, comparisons, settings).
+- [ ] Lists and tables are used for truly list-like or tabular content (steps, comparisons, settings), and tables follow the "Tables" rules above.
 
 **Cannibalization**
 - [ ] No existing post targets the same keyword. If one does, update that post instead or pick a different angle and keyword.

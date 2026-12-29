@@ -69,6 +69,7 @@ The rules are meant to evolve as posts get written and reviewed.
 
 Newest first. One line per change to the rules.
 
+- 2026-12-29: Added table rules (seo.md, "Tables") and checker table checks, after Jon flagged the ownership checklist table as hard to read. Site CSS now styles all post tables with borders, padding and a header row.
 - 2026-12-13: Every post needs a "Frequently asked questions" section (3 to 6 questions); the site turns it into FAQPage schema and the checker errors without it. Added FAQs to all six existing posts.
 - 2026-12-13: After each deploy, IndexNow tells Bing about posts that went live that day and pages the push changed (scripts/indexnow.mjs). Search Console has no API for indexing requests, so request indexing there by hand.
 - 2026-12-13: Checker's slug-keyword check now counts three-letter terms (SEO, AEO, GEO, PPC) and skips filler words.
