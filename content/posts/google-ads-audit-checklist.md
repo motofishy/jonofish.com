@@ -44,7 +44,7 @@ Network settings deserve a special mention. As of January 2027, Google has been 
 
 An audit should leave you with a clear picture of where the account stands and what to fix first, in plain language. When I look at an account, what you get from me is a high-level email with my initial findings and my quick thoughts on whether there's a lot of room for improvement. That's deliberately short, because at this stage the useful question is whether the account needs real work, and a long report can bury that answer.
 
-I don't sell audits as a separate service. If your project sounds like a good fit, I'm happy to look at your account for free, though I can't promise to take every one on. If you're hiring someone to manage the account, ask them to review it before you commit. My guide on [how to hire a freelance PPC manager](/blog/hire-freelance-ppc-manager/) explains why that review tells you so much, and you can reach me through the [contact page](/contact/).
+I don't sell audits as a separate service. If your project sounds like a good fit, I'm happy to look at your account for free, though I can't promise to take every one on. If you're hiring someone to manage the account, whether [a freelancer or an agency](/blog/freelance-marketer-vs-agency/), ask them to review it before you commit. My guide on [how to hire a freelance PPC manager](/blog/hire-freelance-ppc-manager/) explains why that review tells you so much, and you can reach me through the [contact page](/contact/).
 
 ## Frequently asked questions
 

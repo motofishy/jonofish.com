@@ -4,7 +4,6 @@ date: 2027-01-06
 summary: "Freelance marketer vs agency: what each costs, who does the work and when an agency is the better choice, from someone who has worked on both sides."
 tags: [marketing, ppc]
 keyword: freelance marketer vs agency
-draft: true
 ---
 
 For most small and mid-sized businesses, a freelance marketer or an in-house hire is the better value. An agency earns its cost mainly at the two ends of the scale: very large national advertisers and funded startups that want marketing handled entirely by someone else. That's my short answer to the freelance marketer vs agency question. I've worked inside agencies, starting as a junior and moving up to managing client relationships. I've also hired and managed agencies from the client side at companies like Papa John's, so I've seen what each side pays for and what it gets.
