@@ -14,7 +14,7 @@ export const services: Service[] = [
     summary: "A full review of your ad accounts and the conversion tracking behind them, with a clear list of what to fix first.",
     body: [
       "An audit starts with the tracking, because every bidding decision a platform makes depends on it. I check whether your conversions measure real leads or sales, whether anything is counted twice or missed, and whether GA4, Google Tag Manager and your ad platforms agree with each other. Then I look at account structure, budgets and search terms to see where spend goes and whether it reaches the searches that produce customers.",
-      "On a recent account takeover, I audited every ad account and all of the tracking, then fixed each conversion tracking issue so the platforms were optimizing toward real leads. I also traced ad conversions through to actual customers in the CRM, so spend could be judged on the customers it produced. That's the same process I use for freelance audits, and you can do it as a one-time project without signing up for ongoing management.",
+      "On a recent account takeover, I audited every ad account and all of the tracking, then fixed each conversion tracking issue so the platforms were optimizing toward real leads. I also traced ad conversions through to actual customers in the CRM, so spend could be judged on the customers it produced. I follow the same process whenever I look at a new account. If your project sounds like a good fit, I'm happy to review your account for free and tell you what I find, with no commitment to ongoing management. I can't promise to take on every request.",
     ],
   },
   {
@@ -53,8 +53,8 @@ export const faqs: Faq[] = [
     a: "No. I'm Director of Marketing at National Technical Institute, and I take on freelance projects that interest me alongside that role. That keeps my client list small and means you work with me directly, not with a junior account manager.",
   },
   {
-    q: "Can I hire you for a one-time audit?",
-    a: "Yes. An account and tracking audit is a standalone project, and you can run the fixes yourself or with your current agency. A request for a second opinion on your current Google Ads or analytics setup is welcome too.",
+    q: "Do you do one-time audits?",
+    a: "I'm open to talking about one. If your project interests me, I'm happy to look at your Google Ads or analytics setup for free and tell you what I'd fix first. There are no guarantees I'll take every account on, and you're free to run any fixes yourself or with your current agency.",
   },
   {
     q: "Which platforms do you work in?",
