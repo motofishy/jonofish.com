@@ -36,7 +36,7 @@ The same approach applies to GA4, Google Tag Manager, Search Console, Meta, the 
 
 Start by asking your agency in writing for admin access to every account they manage for you. Most agencies will agree, and a reluctant one often changes its mind once the request is in writing and refers to the contract. Keep copies of every request and reply. If the account is in the agency's name and they won't give access, Google Ads support can explain your options, though recovering an account you don't legally control isn't always possible.
 
-Whatever happens, set up new accounts in your own name going forward, even if that means starting over. In my next post I'll share a checklist for confirming you own every marketing account and asset your business relies on.
+Whatever happens, set up new accounts in your own name going forward, even if that means starting over. My [marketing account ownership checklist](/blog/marketing-account-ownership-checklist/) walks through how to confirm you own every marketing account and asset your business relies on.
 
 If you're unsure who owns your accounts or you're planning to change agencies, I can help you sort it out. Read more about [how I work as a digital marketing freelancer](/blog/digital-marketing-freelancer/), or send me a note through the [contact page](/contact/).
 

@@ -52,8 +52,9 @@ A post dated in the future is scheduled. The site hides it until a build runs on
 
 - Default cadence is one post every three days.
 - Remove `draft: true` only after Jon approves the post. A scheduled post is checked as published, so it must have no errors.
-- A post may link only to posts dated on or before its own date. The checker flags links to later posts, which would be broken on the day the earlier one goes live.
+- A post may link to a later-dated post only once that post is live. The checker errors on a link to a post that is dated after the linking post and not yet published, since it would be broken on the day the earlier one goes live.
 - After the later posts are live, go back and add forward links from the earlier ones if useful.
+- Post pages show up to three related posts automatically (most shared tags, then newest), and the services page lists related reading per service from `reading` in `src/content/services.ts`. Both only show posts that are live, so a scheduled post can be listed in `reading` ahead of time. In-body links still matter more: when a new post goes live, add 1 or 2 contextual links to it from older posts.
 - GitHub pauses scheduled workflows in a repo with no commits for 60 days. If posts are scheduled that far out, push a small commit or run the workflow by hand.
 
 ## Changing the rules
@@ -69,6 +70,7 @@ The rules are meant to evolve as posts get written and reviewed.
 
 Newest first. One line per change to the rules.
 
+- 2027-01-01: Internal linking pass. Links to later-dated posts are allowed once the target is live (checker updated). Added automatic related posts on post pages and per-service related reading on /services/, plus contextual links across the existing posts.
 - 2026-12-29: Added table rules (seo.md, "Tables") and checker table checks, after Jon flagged the ownership checklist table as hard to read. Site CSS now styles all post tables with borders, padding and a header row.
 - 2026-12-13: Every post needs a "Frequently asked questions" section (3 to 6 questions); the site turns it into FAQPage schema and the checker errors without it. Added FAQs to all six existing posts.
 - 2026-12-13: After each deploy, IndexNow tells Bing about posts that went live that day and pages the push changed (scripts/indexnow.mjs). Search Console has no API for indexing requests, so request indexing there by hand.

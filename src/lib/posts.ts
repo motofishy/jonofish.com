@@ -123,3 +123,17 @@ export function getAllTags(posts: Post[]): string[] {
 export function postsByTag(posts: Post[], tag: string): Post[] {
   return sortPosts(posts.filter((p) => p.tags.includes(tag)));
 }
+
+/**
+ * Up to `n` other published posts that share the most tags with `post`, newest first on ties.
+ * Only posts passed in `all` are used, so pass getAllPosts() to keep scheduled posts out until they're live.
+ */
+export function relatedPosts(post: Post, all: Post[], n = 3): Post[] {
+  return all
+    .filter((p) => p.slug !== post.slug)
+    .map((p) => ({ p, shared: p.tags.filter((t) => post.tags.includes(t)).length }))
+    .filter((x) => x.shared > 0)
+    .sort((a, b) => b.shared - a.shared || b.p.date.localeCompare(a.p.date))
+    .slice(0, n)
+    .map((x) => x.p);
+}

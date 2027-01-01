@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getAllPosts, getPost } from "@/lib/posts";
+import { getAllPosts, getPost, relatedPosts } from "@/lib/posts";
 import { renderMarkdown } from "@/lib/markdown";
 import { tagLabel } from "@/lib/tags";
 import { formatPostDate } from "@/components/PostCard";
@@ -28,6 +28,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
   const post = getPost(slug);
   const html = await renderMarkdown(post.body);
+  const related = relatedPosts(post, getAllPosts());
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -63,6 +64,19 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         ))}
       </p>
       <div className="prose-post mt-10" dangerouslySetInnerHTML={{ __html: html }} />
+      {related.length > 0 && (
+        <nav aria-labelledby="h-related" className="mt-16 border-t border-line pt-8">
+          <h2 id="h-related" className="text-xl font-bold">Related posts</h2>
+          <ul className="mt-4 space-y-4">
+            {related.map((r) => (
+              <li key={r.slug}>
+                <Link href={`/blog/${r.slug}/`} className="font-semibold text-accent hover:underline">{r.title}</Link>
+                <p className="mt-1 text-sm text-muted">{r.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </article>
   );
 }

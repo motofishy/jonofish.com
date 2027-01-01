@@ -38,7 +38,7 @@ That makes digital PR, review generation and partnerships part of AI search work
 
 ## Measure your AI search visibility
 
-Search Console shows impressions and clicks from Google, including results with AI Overviews. GA4 shows visits from AI assistants as referral traffic, so build a report that groups sources such as chatgpt.com, perplexity.ai and copilot.microsoft.com. Track how that traffic converts, not just how much arrives, because a handful of qualified visits beats a spike of visitors who leave right away.
+Search Console shows impressions and clicks from Google, including results with AI Overviews. GA4 shows visits from AI assistants as referral traffic, so build a report that groups sources such as chatgpt.com, perplexity.ai and copilot.microsoft.com. Track [how that traffic converts](/blog/high-intent-keywords/), not just how much arrives, because a handful of qualified visits beats a spike of visitors who leave right away.
 
 Know the limits of the data, too. Search Console includes clicks from AI Overviews in its regular web search totals rather than breaking them out. AI assistants also don't always pass referral information, so some AI-driven visits land in GA4 as direct traffic. I treat these numbers as a trend line rather than an exact count. A steady rise in AI referrals, branded searches and direct visits over several months is a better sign of progress than any single week's report.
 

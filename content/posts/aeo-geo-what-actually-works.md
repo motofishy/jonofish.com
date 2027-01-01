@@ -24,7 +24,7 @@ The other gap is tactics. Every month I see a new checklist promising to get a b
 
 Google says its AI features are built on the same core ranking and quality systems as regular search. Many AI assistants also pull live results from a search index before they write an answer. Either way, a page that can't be crawled, doesn't answer the question clearly or has no authority behind it has very little chance of being cited.
 
-That's why I tell clients that AI search visibility starts with SEO they should already be doing. Your pages need to be crawlable and fast, and each one should answer a specific question near the top. Your brand needs to be described consistently across your own site and the sites that mention you. I'll cover those fundamentals in detail in my next post, because they're where most businesses can make real progress this quarter.
+That's why I tell clients that AI search visibility starts with SEO they should already be doing. Your pages need to be crawlable and fast, and each one should answer a specific question near the top. Your brand needs to be described consistently across your own site and the sites that mention you. I cover those fundamentals in detail in [the SEO fundamentals behind AI search visibility](/blog/seo-fundamentals-ai-search-visibility/), because they're where most businesses can make real progress this quarter.
 
 ## Where I'd spend the budget
 
@@ -32,7 +32,7 @@ If I were planning an AI search budget today, most of it would go to the SEO bas
 
 Before signing with any AEO or GEO vendor, ask three things. Which prompts will you track, and who chose them? How will you separate your work from changes the AI platforms make on their own? What will you change on the site, and what happens to the reporting if we stop working together? A vendor with good answers to those questions is worth a conversation, and one who falls back on secret methods probably isn't.
 
-The last piece is deciding which questions are worth winning at all. Showing up in an AI answer for a question your buyers never ask won't help the business, no matter how good the visibility report looks. Traffic value is a topic of its own, and I'll get to it later in this series.
+The last piece is deciding which questions are worth winning at all. Showing up in an AI answer for a question your buyers never ask won't help the business, no matter how good the visibility report looks. Traffic value is a topic of its own, and I wrote about it in [why high-intent keywords matter more than traffic](/blog/high-intent-keywords/).
 
 If you're trying to sort out what AEO and GEO should mean for your business, I'm happy to talk it through. You can read more about [how I work as a digital marketing freelancer](/blog/digital-marketing-freelancer/), or send me a note through the [contact page](/contact/).
 

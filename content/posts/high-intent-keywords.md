@@ -32,7 +32,7 @@ It works in the other direction too. Search Console shows which queries already 
 
 ## AI search makes traffic quality matter more
 
-AI Overviews and AI assistants now answer many informational questions directly, so some of the easy, top-of-funnel traffic that used to reach websites is going away. That makes traffic quality even more important. Google says that clicks from results pages with AI Overviews tend to be [higher quality](https://developers.google.com/search/docs/appearance/ai-features), with visitors more likely to spend time on the site. That fits with what I described in my post on [the SEO fundamentals behind AI search visibility](/blog/seo-fundamentals-ai-search-visibility/).
+AI Overviews and [AI assistants](/blog/aeo-geo-what-actually-works/) now answer many informational questions directly, so some of the easy, top-of-funnel traffic that used to reach websites is going away. That makes traffic quality even more important. Google says that clicks from results pages with AI Overviews tend to be [higher quality](https://developers.google.com/search/docs/appearance/ai-features), with visitors more likely to spend time on the site. That fits with what I described in my post on [the SEO fundamentals behind AI search visibility](/blog/seo-fundamentals-ai-search-visibility/).
 
 If a traffic drop comes mostly from informational pages while leads and sales hold steady, the business may be in better shape than the traffic chart suggests. That's why I report on conversions and revenue first, and treat sessions as a supporting number.
 

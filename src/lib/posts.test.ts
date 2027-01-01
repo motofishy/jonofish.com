@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { parsePost, readingMinutes, sortPosts, getAllPosts, getPost, getAllTags, postsByTag, todayInLasVegas, type Post, extractFaqs } from "./posts";
+import { parsePost, readingMinutes, sortPosts, getAllPosts, getPost, getAllTags, postsByTag, todayInLasVegas, type Post, extractFaqs, relatedPosts } from "./posts";
 
 const fm = (extra: string, body = "Hello world.") =>
   `---\ntitle: "T"\ndate: 2026-12-01\nsummary: "S"\ntags: [marketing]\n${extra}---\n${body}\n`;
@@ -115,5 +115,18 @@ describe("extractFaqs", () => {
   });
   it("returns nothing when there is no FAQ section", () => {
     expect(extractFaqs("## Intro\n### A?\nB.")).toEqual([]);
+  });
+});
+
+describe("relatedPosts", () => {
+  const mk = (slug: string, date: string, tags: string[]) =>
+    ({ slug, title: slug, date, summary: "", tags, draft: false, body: "", readingMinutes: 1, faqs: [] });
+  const a = mk("a", "2026-12-01", ["marketing", "ppc"]);
+  const all = [a, mk("b", "2026-12-02", ["marketing"]), mk("c", "2026-12-03", ["marketing", "ppc"]), mk("d", "2026-12-04", ["tennis"])];
+  it("ranks by shared tags, then newest, and skips the post itself and unrelated posts", () => {
+    expect(relatedPosts(a, all).map((p) => p.slug)).toEqual(["c", "b"]);
+  });
+  it("returns nothing when no tags are shared", () => {
+    expect(relatedPosts(all[3], all)).toEqual([]);
   });
 });

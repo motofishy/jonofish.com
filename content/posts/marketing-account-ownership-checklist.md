@@ -41,7 +41,7 @@ When I wrote statements of work and service agreements on the agency side, clear
 
 Run through this checklist once a year and whenever someone with admin access leaves the company or you change partners. Remove users who no longer need access, and confirm billing for every platform still goes to your business. It's a small amount of work that protects years of data and spend. A calendar reminder is enough to keep it on schedule.
 
-Add account access to your offboarding process as well. When an employee leaves, someone should remove their access to every marketing platform on the same day their email account is closed. When a vendor relationship ends, collect the files and exports you need before you remove their access, not after. Those two habits prevent most of the ownership problems I've seen businesses struggle with.
+Add account access to your offboarding process as well. When an employee leaves, someone should remove their access to every marketing platform on the same day their email account is closed. When a vendor relationship ends, collect the files and exports you need before you remove their access, not after. Those two habits prevent most of the ownership problems I've seen businesses struggle with, including the [lost account history](/blog/own-your-google-ads-account/) that comes with an agency-owned ad account.
 
 If you'd like help auditing your marketing accounts or setting up ownership the right way before you hire a new partner, that's one of the services I offer as a [digital marketing freelancer](/blog/digital-marketing-freelancer/). Send me a note through the [contact page](/contact/).
 

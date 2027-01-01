@@ -3,6 +3,7 @@ import Link from "next/link";
 import { faqs, ownershipNote, services, servicesIntro } from "@/content/services";
 import { site, ogBase } from "@/content/site";
 import { personRef } from "@/lib/schema";
+import { getAllPosts } from "@/lib/posts";
 
 const TITLE = "Freelance Google Ads, Paid Media and SEO Services";
 const DESCRIPTION =
@@ -37,6 +38,7 @@ const faqLd = {
 };
 
 export default function ServicesPage() {
+  const live = getAllPosts();
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesLd) }} />
@@ -60,6 +62,17 @@ export default function ServicesPage() {
           {s.body.map((p, i) => (
             <p key={i} className="mt-4 text-muted">{p}</p>
           ))}
+          {(() => {
+            const reading = (s.reading ?? []).map((slug) => live.find((p) => p.slug === slug)).filter((p) => p !== undefined);
+            return reading.length > 0 ? (
+              <p className="mt-4 text-sm text-muted">
+                Related reading:{" "}
+                {reading.map((p, i) => (
+                  <span key={p.slug}>{i > 0 && " · "}<Link href={`/blog/${p.slug}/`} className="text-accent hover:underline">{p.title}</Link></span>
+                ))}
+              </p>
+            ) : null;
+          })()}
         </section>
       ))}
 

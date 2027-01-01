@@ -310,7 +310,9 @@ export function checkPost(file) {
       else {
         const t = parseFrontMatter(fs.readFileSync(target, "utf8")).data ?? {};
         if (t.draft === true) W(`Link to /blog/${m[1]}/, which is a draft`);
-        if (String(t.date ?? "") > String(data.date ?? "")) E(`Link to /blog/${m[1]}/, which is dated ${t.date}, after this post (${data.date}); it would be a broken link when this goes live`);
+        // A later-dated target is fine once it's live (the README asks for forward links after posts go live).
+        const todayLV = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+        if (String(t.date ?? "") > String(data.date ?? "") && String(t.date ?? "") > todayLV) E(`Link to /blog/${m[1]}/, which is dated ${t.date}, after this post (${data.date}); it isn't live yet, so it would be a broken link when this goes live`);
       }
     }
   }

@@ -1,7 +1,8 @@
 // /services/ page copy. Every claim here comes from Jon's résumé, the experience page or his own notes
 // (see the digital-marketing-freelancer post). Don't add prices, turnaround times or results he hasn't given.
 
-export type Service = { id: string; name: string; summary: string; body: string[] };
+/** `reading`: slugs of related posts. The page shows only the ones already published, so scheduled posts can be listed ahead of time. */
+export type Service = { id: string; name: string; summary: string; body: string[]; reading?: string[] };
 export type Faq = { q: string; a: string };
 
 export const servicesIntro =
@@ -10,6 +11,7 @@ export const servicesIntro =
 export const services: Service[] = [
   {
     id: "audits",
+    reading: ["google-ads-audit-checklist", "own-your-google-ads-account", "marketing-account-ownership-checklist"],
     name: "Google Ads and tracking audits",
     summary: "A full review of your ad accounts and the conversion tracking behind them, with a clear list of what to fix first.",
     body: [
@@ -19,6 +21,7 @@ export const services: Service[] = [
   },
   {
     id: "paid-media",
+    reading: ["hire-freelance-ppc-manager", "high-intent-keywords"],
     name: "Ongoing paid media management",
     summary: "Day-to-day management of Google Ads, Meta Ads and other paid channels, measured against leads and sales.",
     body: [
@@ -28,6 +31,7 @@ export const services: Service[] = [
   },
   {
     id: "consulting",
+    reading: ["freelance-marketer-vs-agency", "own-your-google-ads-account"],
     name: "Marketing consulting",
     summary: "A second opinion from someone who has hired agencies and worked inside them.",
     body: [
@@ -36,6 +40,7 @@ export const services: Service[] = [
   },
   {
     id: "seo",
+    reading: ["seo-fundamentals-ai-search-visibility", "aeo-geo-what-actually-works", "high-intent-keywords"],
     name: "SEO and AI search visibility",
     summary: "Technical SEO, content strategy and visibility in AI answers from tools like ChatGPT and Google's AI Overviews.",
     body: [
