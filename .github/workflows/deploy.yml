@@ -68,7 +68,8 @@ jobs:
           AFTER: ${{ github.sha }}
 
   # Resubmit the sitemap to Google Search Console so new and scheduled posts are found on their go-live day.
-  # Signs in keylessly (workload identity federation); the service account is a user on the GSC property.
+  # Signs in keylessly (workload identity federation). The service account jonofish-gsc (Cloud project ancient-ceiling-517618-r0)
+  # is a verified owner of the https://jonofish.com/ property via public/google7428b2a88307c158.html: don't delete that file.
   # A failure here is reported but never blocks or undoes the deploy.
   search-console:
     needs: deploy
@@ -88,11 +89,7 @@ jobs:
         env:
           TOKEN: ${{ steps.auth.outputs.access_token }}
         run: |
-          sitemap="https%3A%2F%2Fjonofish.com%2Fsitemap.xml"
-          for site in "sc-domain%3Ajonofish.com" "https%3A%2F%2Fjonofish.com%2F"; do
-            code=$(curl -s -o resp.txt -w '%{http_code}' -X PUT -H "Authorization: Bearer $TOKEN" \
-              "https://www.googleapis.com/webmasters/v3/sites/$site/sitemaps/$sitemap")
-            if [ "$code" = "204" ] || [ "$code" = "200" ]; then echo "Submitted sitemap for $site"; exit 0; fi
-            echo "$site -> HTTP $code"; cat resp.txt
-          done
-          exit 1
+          code=$(curl -s -o resp.txt -w '%{http_code}' -X PUT -H "Authorization: Bearer $TOKEN" -H "Content-Length: 0" \
+            "https://www.googleapis.com/webmasters/v3/sites/https%3A%2F%2Fjonofish.com%2F/sitemaps/https%3A%2F%2Fjonofish.com%2Fsitemap.xml")
+          if [ "$code" = "204" ] || [ "$code" = "200" ]; then echo "Submitted sitemap to Search Console"; exit 0; fi
+          echo "HTTP $code"; cat resp.txt; exit 1
