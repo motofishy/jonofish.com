@@ -66,3 +66,33 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
+
+  # Resubmit the sitemap to Google Search Console so new and scheduled posts are found on their go-live day.
+  # Signs in keylessly (workload identity federation); the service account is a user on the GSC property.
+  # A failure here is reported but never blocks or undoes the deploy.
+  search-console:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      id-token: write
+    steps:
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/348193899808/locations/global/workloadIdentityPools/github/providers/jonofish-site
+          service_account: jonofish-gsc@ancient-ceiling-517618-r0.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters
+      - name: Submit sitemap
+        env:
+          TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          sitemap="https%3A%2F%2Fjonofish.com%2Fsitemap.xml"
+          for site in "sc-domain%3Ajonofish.com" "https%3A%2F%2Fjonofish.com%2F"; do
+            code=$(curl -s -o resp.txt -w '%{http_code}' -X PUT -H "Authorization: Bearer $TOKEN" \
+              "https://www.googleapis.com/webmasters/v3/sites/$site/sitemaps/$sitemap")
+            if [ "$code" = "204" ] || [ "$code" = "200" ]; then echo "Submitted sitemap for $site"; exit 0; fi
+            echo "$site -> HTTP $code"; cat resp.txt
+          done
+          exit 1
